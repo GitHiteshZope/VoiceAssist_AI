@@ -1,3 +1,4 @@
+<img width="1920" height="957" alt="screencapture-localhost-3000-2026-08-08-14_05_18" src="https://github.com/user-attachments/assets/5deac09c-40d3-4336-a89b-0dbd8ed20f2f" />
 # 📞 VoiceAssist AI - Telephony Customer Support Platform
 
 > A full-stack, real-time AI customer support platform that handles phone calls via Twilio telephony, processes speech with Google Gemini AI, stores structured call sessions in MongoDB, and streams live conversation updates to a modern React Admin Dashboard.
