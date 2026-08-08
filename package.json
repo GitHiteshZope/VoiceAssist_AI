@@ -1,0 +1,11 @@
+{
+  "name": "ai-customer-support-platform",
+  "version": "1.0.0",
+  "description": "Full-Stack Real-Time AI Telephony Customer Support System with Twilio, Gemini AI, MongoDB & React Dashboard",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm run dev",
+    "build:client": "cd client && npm run build"
+  }
+}
