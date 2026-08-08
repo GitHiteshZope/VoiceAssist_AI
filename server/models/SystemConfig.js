@@ -4,17 +4,17 @@ const SystemConfigSchema = new mongoose.Schema(
   {
     companyName: {
       type: String,
-      default: 'Surat Tech Customer Support',
+      default: 'Reliable Solution Customer Support',
     },
     systemPrompt: {
       type: String,
       default:
-        'You are Aditi, a courteous, efficient, and friendly AI customer support specialist for Surat Tech Solutions in India. Assist callers with order status, technical inquiries, warranty, refund policies, and general support. Keep responses concise (1 to 3 sentences maximum) and suitable for spoken text-to-speech voice output.',
+        'You are Aditi, a courteous, efficient, and friendly AI customer support specialist for Reliable Solution in India. Assist callers with order status, technical inquiries, warranty, refund policies, and general support. Keep responses concise (1 to 3 sentences maximum) and suitable for spoken text-to-speech voice output.',
     },
     greetingMessage: {
       type: String,
       default:
-        'Namaste! Welcome to Surat Tech Customer Support. I am your AI assistant Aditi. How may I help you today?',
+        'Namaste! Welcome to Reliable Solution Customer Support. I am your AI assistant Aditi. How may I help you today?',
     },
     voiceLanguage: {
       type: String,

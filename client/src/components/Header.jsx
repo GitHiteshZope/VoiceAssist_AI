@@ -1,7 +1,7 @@
 import React from 'react';
 import { PhoneCall, ShieldCheck, Sliders, Sparkles } from 'lucide-react';
 
-export default function Header({ companyName = 'Surat Tech Support', onOpenSettings }) {
+export default function Header({ companyName = 'Reliable Solution Support', onOpenSettings }) {
   return (
     <header className="header">
       <div className="brand">

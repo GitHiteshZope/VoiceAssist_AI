@@ -69,7 +69,7 @@ async function seedInitialDemoData() {
           sentiment: 'positive',
           topicSummary: 'Customer inquired about Surat branch opening hours and warranty claim process.',
           transcript: [
-            { role: 'assistant', text: 'Namaste! Welcome to Surat Tech Customer Support. How may I help you today?', timestamp: new Date(Date.now() - 3600000) },
+            { role: 'assistant', text: 'Namaste! Welcome to Reliable Solution Customer Support. How may I help you today?', timestamp: new Date(Date.now() - 3600000) },
             { role: 'user', text: 'Hi Aditi, what are your Surat shop timings for warranty claims?', timestamp: new Date(Date.now() - 3580000) },
             { role: 'assistant', text: 'Our main Surat support center operates Monday through Saturday from 9:00 AM to 7:00 PM IST. You can bring your tax invoice for instant warranty service.', timestamp: new Date(Date.now() - 3560000) },
             { role: 'user', text: 'Thank you so much! That was really helpful.', timestamp: new Date(Date.now() - 3545000) },
@@ -87,7 +87,7 @@ async function seedInitialDemoData() {
           sentiment: 'neutral',
           topicSummary: 'Caller checked status of order #48291.',
           transcript: [
-            { role: 'assistant', text: 'Namaste! Welcome to Surat Tech Customer Support. How may I help you today?', timestamp: new Date(Date.now() - 7200000) },
+            { role: 'assistant', text: 'Namaste! Welcome to Reliable Solution Customer Support. How may I help you today?', timestamp: new Date(Date.now() - 7200000) },
             { role: 'user', text: 'I want to track order number 48291.', timestamp: new Date(Date.now() - 7180000) },
             { role: 'assistant', text: 'Your order #48291 has been dispatched via BlueDart express courier and is scheduled for delivery by tomorrow afternoon.', timestamp: new Date(Date.now() - 7150000) },
             { role: 'user', text: 'Okay, thanks for the update.', timestamp: new Date(Date.now() - 7120000) },

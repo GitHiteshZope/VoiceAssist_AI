@@ -19,7 +19,7 @@ export default function App() {
   const [activeCall, setActiveCall] = useState(null);
   const [selectedCallModal, setSelectedCallModal] = useState(null);
   const [showSettings, setShowSettings] = useState(false);
-  const [config, setConfig] = useState({ companyName: 'Surat Tech Customer Support' });
+  const [config, setConfig] = useState({ companyName: 'Reliable Solution Customer Support' });
 
   useEffect(() => {
     fetchInitialData();
@@ -118,7 +118,7 @@ export default function App() {
   return (
     <div className="app-container">
       <Header
-        companyName={config.companyName || 'Surat Tech Support'}
+        companyName={config.companyName || 'Reliable Solution Support'}
         onOpenSettings={() => setShowSettings(true)}
       />
 

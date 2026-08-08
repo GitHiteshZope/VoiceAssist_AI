@@ -4,7 +4,7 @@ import { api } from '../services/api';
 
 export default function SystemSettings({ onClose, onSaveSuccess }) {
   const [formData, setFormData] = useState({
-    companyName: 'Surat Tech Customer Support',
+    companyName: 'Reliable Solution Customer Support',
     systemPrompt: '',
     greetingMessage: '',
     voiceLanguage: 'en-IN',

@@ -16,7 +16,7 @@ const generateResponse = async (transcriptHistory = [], newUserText = '', custom
   const genAI = getGeminiClient();
   const defaultPrompt =
     customSystemPrompt ||
-    'You are Aditi, an Indian customer support agent for Surat Tech Solutions. Keep responses concise (1 to 3 short sentences), polite, natural for spoken voice output, and directly address the user query.';
+    'You are Aditi, an Indian customer support agent for Reliable Solution. Keep responses concise (1 to 3 short sentences), polite, natural for spoken voice output, and directly address the user query.';
 
   if (!genAI) {
     console.log('⚠️ GEMINI_API_KEY not configured. Using intelligent fallback assistant logic.');
@@ -100,7 +100,7 @@ function generateFallbackResponse(userInput, history) {
   const text = (userInput || '').toLowerCase();
 
   if (text.includes('hello') || text.includes('hi') || text.includes('namaste')) {
-    return 'Namaste! Thank you for calling Surat Tech Support. How can I assist you with your order or service today?';
+    return 'Namaste! Thank you for calling Reliable Solution Support. How can I assist you with your order or service today?';
   }
   if (text.includes('order') || text.includes('track') || text.includes('status')) {
     return 'I can help check your order status. Could you please state your 6-digit order number?';
@@ -112,7 +112,7 @@ function generateFallbackResponse(userInput, history) {
     return 'Our main Surat support branch operates Monday through Saturday, from 9:00 AM to 7:00 PM IST.';
   }
   if (text.includes('bye') || text.includes('thank') || text.includes('stop')) {
-    return 'Thank you for choosing Surat Tech Solutions. Have a wonderful day ahead!';
+    return 'Thank you for choosing Reliable Solution. Have a wonderful day ahead!';
   }
 
   return `I understand you are asking about "${userInput}". Our support team is happy to assist you. Is there anything specific regarding account or product services I can clarify?`;

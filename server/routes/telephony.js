@@ -74,7 +74,7 @@ router.post('/incoming-call', async (req, res) => {
         voice: config.voiceName || 'Polly.Aditi',
         language: config.voiceLanguage || 'en-IN',
       },
-      'I did not hear any input. Thank you for calling Surat Tech Support. Goodbye!'
+      'I did not hear any input. Thank you for calling Reliable Solution Support. Goodbye!'
     );
     twiml.hangup();
 
@@ -199,7 +199,7 @@ router.post('/process-speech', async (req, res) => {
           voice: config.voiceName || 'Polly.Aditi',
           language: config.voiceLanguage || 'en-IN',
         },
-        'Thank you for calling Surat Tech Solutions. Have a wonderful day!'
+        'Thank you for calling Reliable Solution. Have a wonderful day!'
       );
       twiml.hangup();
     } else {

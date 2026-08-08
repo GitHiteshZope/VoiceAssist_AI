@@ -41,7 +41,7 @@
 
 2. **Google Gemini AI Agent**:
    - Multi-turn conversation context manager.
-   - Speaks concise, polite, natural voice responses tailored for Indian business support (e.g. Surat Tech Solutions).
+   - Speaks concise, polite, natural voice responses tailored for Indian business support (e.g. Reliable Solution).
    - Automatic post-call sentiment analysis (**Positive / Neutral / Negative**) and AI executive summaries.
 
 3. **Real-time WebSockets Dashboard**:
