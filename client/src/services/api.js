@@ -3,7 +3,7 @@ import { io } from 'socket.io-client';
 
 const API_BASE = '/api';
 const SOCKET_URL = window.location.origin.includes('localhost')
-  ? 'http://localhost:5000'
+  ? 'http://localhost:5001'
   : window.location.origin;
 
 // Socket.io instance singleton
