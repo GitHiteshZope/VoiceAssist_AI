@@ -104,6 +104,19 @@ router.get('/calls/:id', async (req, res) => {
 });
 
 /**
+ * DELETE /api/calls/clear/all
+ * Clear all call logs from database
+ */
+router.delete('/calls/clear/all', async (req, res) => {
+  try {
+    await CallSession.deleteMany({});
+    res.json({ success: true, message: 'All call history cleared successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+/**
  * DELETE /api/calls/:id
  * Delete a call log
  */

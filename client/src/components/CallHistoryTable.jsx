@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Eye, Trash2, Calendar, Phone } from 'lucide-react';
 
-export default function CallHistoryTable({ calls = [], onSelectCall, onDeleteCall }) {
+export default function CallHistoryTable({ calls = [], onSelectCall, onDeleteCall, onClearAll }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
@@ -47,7 +47,7 @@ export default function CallHistoryTable({ calls = [], onSelectCall, onDeleteCal
               placeholder="Search calls by number/topic..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              style={{ paddingLeft: '36px', width: '240px' }}
+              style={{ paddingLeft: '36px', width: '220px' }}
             />
           </div>
 
@@ -61,6 +61,16 @@ export default function CallHistoryTable({ calls = [], onSelectCall, onDeleteCal
             <option value="in-progress">In-Progress</option>
             <option value="failed">Failed</option>
           </select>
+
+          {calls.length > 0 && (
+            <button
+              className="sim-btn sim-btn-danger"
+              style={{ padding: '6px 14px', fontSize: '0.8rem', boxShadow: 'none' }}
+              onClick={onClearAll}
+            >
+              <Trash2 size={14} /> Clear All History
+            </button>
+          )}
         </div>
       </div>
 

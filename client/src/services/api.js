@@ -18,6 +18,7 @@ export const api = {
   getStats: () => axios.get(`${API_BASE}/calls/stats`),
   getCallById: (id) => axios.get(`${API_BASE}/calls/${id}`),
   deleteCall: (id) => axios.delete(`${API_BASE}/calls/${id}`),
+  clearAllCalls: () => axios.delete(`${API_BASE}/calls/clear/all`),
 
   // Config REST
   getConfig: () => axios.get(`${API_BASE}/config`),

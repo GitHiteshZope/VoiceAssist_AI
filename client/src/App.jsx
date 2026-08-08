@@ -115,6 +115,17 @@ export default function App() {
     }
   };
 
+  const handleClearAllHistory = async () => {
+    if (!window.confirm('Are you sure you want to clear all call history?')) return;
+    try {
+      await api.clearAllCalls();
+      fetchCalls();
+      fetchStats();
+    } catch (err) {
+      console.error('Error clearing call history:', err);
+    }
+  };
+
   return (
     <div className="app-container">
       <Header
@@ -141,6 +152,7 @@ export default function App() {
           calls={calls}
           onSelectCall={(call) => setSelectedCallModal(call)}
           onDeleteCall={handleDeleteCall}
+          onClearAll={handleClearAllHistory}
         />
       </main>
 
