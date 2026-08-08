@@ -16,15 +16,20 @@ const generateResponse = async (transcriptHistory = [], newUserText = '', custom
   const genAI = getGeminiClient();
   const defaultPrompt =
     customSystemPrompt ||
-    'You are Aditi, an Indian customer support agent for Reliable Solution. Keep responses concise (1 to 3 short sentences), polite, natural for spoken voice output, and directly address the user query.';
+    'You are Aditi, an Indian customer support agent for Reliable Solution. CRITICAL RULE: You MUST ALWAYS respond in the EXACT SAME language and script/dialect that the customer speaks (e.g. Hindi, Hinglish, English, Gujarati). If the customer speaks in Hindi or Roman Hindi (Hinglish), you MUST continue responding in Hindi/Hinglish. DO NOT switch to English unless the customer explicitly asks you to speak in English. Keep responses concise (1 to 3 short sentences), polite, natural for spoken voice output, and directly address the user query.';
 
   if (!genAI) {
-    console.log('⚠️ GEMINI_API_KEY not configured. Using intelligent fallback assistant logic.');
+    console.log('⚠️ GEMINI_API_KEY not configured. Using intelligent language-aware fallback assistant logic.');
     return generateFallbackResponse(newUserText, transcriptHistory);
   }
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    let model;
+    try {
+      model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    } catch (e) {
+      model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+    }
 
     // Format chat history into Gemini format
     const formattedHistory = transcriptHistory
@@ -94,11 +99,46 @@ ${conversationText}`;
 };
 
 /**
- * Intelligent local fallback when Gemini API key is missing/unreachable
+ * Helper to detect if user/history conversation is in Hindi or Hinglish
  */
-function generateFallbackResponse(userInput, history) {
-  const text = (userInput || '').toLowerCase();
+function isHindiOrHinglish(userInput = '', history = []) {
+  const conversationString = (userInput + ' ' + history.map((h) => h.text).join(' ')).toLowerCase();
+  const keywords = [
+    'kya', 'aap', 'mujhe', 'bata', 'batao', 'sakte', 'ho', 'hai', 'hain', 'kaise', 'kab',
+    'kaha', 'kar', 'karo', 'bhai', 'namaste', 'shukriya', 'dhanyawad', 'mera', 'meri',
+    'mere', 'de', 'do', 'chahiye', 'kuch', 'dene', 'mil', 'milega', 'nahin', 'nahi', 'samajh'
+  ];
+  return keywords.some((kw) => conversationString.includes(kw));
+}
 
+/**
+ * Intelligent language-aware local fallback when Gemini API key is missing or model fails
+ */
+function generateFallbackResponse(userInput, history = []) {
+  const text = (userInput || '').toLowerCase();
+  const isHindi = isHindiOrHinglish(userInput, history);
+
+  if (isHindi) {
+    if (text.includes('hello') || text.includes('hi') || text.includes('namaste') || text.includes('kaise')) {
+      return 'Namaste! Reliable Solution Support mein aapka swagat hai. Main aapki kya sahayata kar sakti hoon?';
+    }
+    if (text.includes('order') || text.includes('track') || text.includes('status') || text.includes('kahan')) {
+      return 'Haan bilkul! Main aapke order ka status check kar sakti hoon. Kripya apna 6-digit order number batayen?';
+    }
+    if (text.includes('refund') || text.includes('return') || text.includes('cancel') || text.includes('wapas')) {
+      return 'Hum 5 se 7 working days mein return aur refund process karte hain. Kya aap recent invoice ke liye return initiating request chahte hain?';
+    }
+    if (text.includes('hours') || text.includes('time') || text.includes('location') || text.includes('surat') || text.includes('samay')) {
+      return 'Hamara main Surat support center Monday se Saturday, subah 9 baje se shaam 7 baje tak khula rehta hai.';
+    }
+    if (text.includes('bye') || text.includes('thank') || text.includes('dhanyawad') || text.includes('shukriya') || text.includes('bus')) {
+      return 'Reliable Solution ko call karne ke liye aapka bohot dhanyawad! Aapka din shubh ho.';
+    }
+
+    return `Main samajh gayi ki aap "${userInput}" ke baare mein pooch rahe hain. Main aapki poori madad karungi. Kya aap thoda aur detail bata sakte hain?`;
+  }
+
+  // English Fallbacks
   if (text.includes('hello') || text.includes('hi') || text.includes('namaste')) {
     return 'Namaste! Thank you for calling Reliable Solution Support. How can I assist you with your order or service today?';
   }
