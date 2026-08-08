@@ -93,25 +93,55 @@ export default function CallSimulator({ onCallStateChange }) {
     }
   }, []);
 
+  const currentAudioRef = useRef(null);
+
   const speakText = (text) => {
-    if (!speakerActive || !window.speechSynthesis) return;
-    window.speechSynthesis.cancel(); // Stop ongoing speech
+    if (!speakerActive) return;
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.95; // Smooth natural speaking pace
-    utterance.pitch = 1.15; // Natural warm female pitch accent
-
-    const voices = availableVoices.length > 0 ? availableVoices : window.speechSynthesis.getVoices();
-    const activeVoice = selectedVoice || voices.find((v) => /samantha|veena|karen|zira|female/i.test(v.name));
-    
-    if (activeVoice) {
-      utterance.voice = activeVoice;
-      utterance.lang = activeVoice.lang || 'en-IN';
-    } else {
-      utterance.lang = 'en-IN';
+    // Stop ongoing speech or audio
+    if (currentAudioRef.current) {
+      currentAudioRef.current.pause();
+      currentAudioRef.current = null;
+    }
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
     }
 
-    window.speechSynthesis.speak(utterance);
+    const cleanText = text.replace(/[*#]/g, '').trim();
+    if (!cleanText) return;
+
+    // Detect if text is Hindi/Hinglish or English for Neural Voice selection
+    const lower = cleanText.toLowerCase();
+    const isHindi = /[अ-ह]|kya|aap|mujhe|bata|batao|sakte|ho|hai|hain|namaste|swagat|sahayata|bohot|dhanyawad|kar|karo|shukriya|mera|meri|mere|chahte|kripya/i.test(lower);
+    const langCode = isHindi ? 'hi' : 'en-IN';
+
+    // Google Studio Neural Voice Stream URL (MNC / Jio / Google Assistant quality)
+    const encodedText = encodeURIComponent(cleanText);
+    const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${langCode}&q=${encodedText}`;
+
+    const audio = new Audio(ttsUrl);
+    currentAudioRef.current = audio;
+
+    audio.play().catch((err) => {
+      console.warn('Neural audio play notice, falling back to WebSpeech:', err);
+      if (window.speechSynthesis) {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.rate = 0.95;
+        utterance.pitch = 1.15;
+
+        const voices = availableVoices.length > 0 ? availableVoices : window.speechSynthesis.getVoices();
+        const activeVoice = selectedVoice || voices.find((v) => /samantha|veena|karen|zira|female/i.test(v.name));
+        
+        if (activeVoice) {
+          utterance.voice = activeVoice;
+          utterance.lang = activeVoice.lang || 'en-IN';
+        } else {
+          utterance.lang = 'en-IN';
+        }
+
+        window.speechSynthesis.speak(utterance);
+      }
+    });
   };
 
   const handleStartCall = async () => {
