@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mic, MicOff, PhoneCall, PhoneOff, Send, Volume2 } from 'lucide-react';
+import { Mic, MicOff, PhoneCall, PhoneOff, Send } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function CallSimulator({ onCallStateChange }) {
@@ -47,51 +47,7 @@ export default function CallSimulator({ onCallStateChange }) {
     }
   }, [callSid]);
 
-  const [availableVoices, setAvailableVoices] = useState([]);
-  const [selectedVoice, setSelectedVoice] = useState(null);
 
-  // Preload and filter natural female voices from browser SpeechSynthesis
-  useEffect(() => {
-    const loadVoices = () => {
-      if (!window.speechSynthesis) return;
-      const voices = window.speechSynthesis.getVoices();
-      setAvailableVoices(voices);
-
-      if (voices.length > 0) {
-        // Priority 1: Indian female voices (en-IN / hi-IN / Veena / Heera / Aditi)
-        let femaleVoice = voices.find(
-          (v) => (v.lang.includes('en-IN') || v.lang.includes('hi-IN') || v.name.includes('India')) &&
-                 /female|veena|heera|aditi|kangana/i.test(v.name)
-        );
-
-        // Priority 2: Any Indian voice that is not explicitly male
-        if (!femaleVoice) {
-          femaleVoice = voices.find(
-            (v) => (v.lang.includes('en-IN') || v.lang.includes('hi-IN')) && !/male|alex|fred|daniel|rishi|david/i.test(v.name)
-          );
-        }
-
-        // Priority 3: Clear natural female English voices (Samantha, Victoria, Karen, Zira, Google Female)
-        if (!femaleVoice) {
-          femaleVoice = voices.find(
-            (v) => /samantha|victoria|karen|zira|female|moira|fiona|veena/i.test(v.name) && !/male|alex|fred|daniel|rishi|david/i.test(v.name)
-          );
-        }
-
-        // Priority 4: Any non-male voice
-        if (!femaleVoice) {
-          femaleVoice = voices.find((v) => !/alex|fred|daniel|rishi|david|mark|george/i.test(v.name));
-        }
-
-        setSelectedVoice(femaleVoice || voices[0]);
-      }
-    };
-
-    loadVoices();
-    if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-  }, []);
 
   const currentAudioRef = useRef(null);
 
@@ -128,17 +84,7 @@ export default function CallSimulator({ onCallStateChange }) {
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.rate = 0.95;
         utterance.pitch = 1.15;
-
-        const voices = availableVoices.length > 0 ? availableVoices : window.speechSynthesis.getVoices();
-        const activeVoice = selectedVoice || voices.find((v) => /samantha|veena|karen|zira|female/i.test(v.name));
-        
-        if (activeVoice) {
-          utterance.voice = activeVoice;
-          utterance.lang = activeVoice.lang || 'en-IN';
-        } else {
-          utterance.lang = 'en-IN';
-        }
-
+        utterance.lang = isHindi ? 'hi-IN' : 'en-IN';
         window.speechSynthesis.speak(utterance);
       }
     });
@@ -274,27 +220,7 @@ export default function CallSimulator({ onCallStateChange }) {
         </div>
       )}
 
-      {availableVoices.length > 0 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', marginBottom: '8px' }}>
-          <Volume2 size={14} color="var(--accent-cyan)" />
-          <span style={{ color: 'var(--text-secondary)' }}>AI Voice:</span>
-          <select
-            className="form-control"
-            style={{ padding: '4px 8px', fontSize: '0.75rem', flex: 1 }}
-            value={selectedVoice?.name || ''}
-            onChange={(e) => {
-              const v = availableVoices.find((voice) => voice.name === e.target.value);
-              if (v) setSelectedVoice(v);
-            }}
-          >
-            {availableVoices.map((v, i) => (
-              <option key={i} value={v.name}>
-                {v.name} ({v.lang})
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
+
 
       <div style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', background: 'rgba(6,182,212,0.08)', padding: '8px 12px', borderRadius: '8px', border: '1px solid rgba(6,182,212,0.2)' }}>
         ℹ️ {statusMessage}
