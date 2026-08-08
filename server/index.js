@@ -106,4 +106,15 @@ const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   console.log(`🚀 AI Customer Support Backend Server running on port ${PORT}`);
   console.log(`📡 Webhook Endpoint: http://localhost:${PORT}/api/telephony/incoming-call`);
+}).on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    const FALLBACK_PORT = 5001;
+    server.listen(FALLBACK_PORT, () => {
+      console.log(`🚀 Port ${PORT} in use. Server running on fallback port ${FALLBACK_PORT}`);
+      console.log(`📡 Webhook Endpoint: http://localhost:${FALLBACK_PORT}/api/telephony/incoming-call`);
+    });
+  } else {
+    console.error('Server error:', err);
+  }
 });
+
